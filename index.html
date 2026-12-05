@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-Level Chemistry Mastery</title>
+<style>
+:root {
+  --bg: #0f1724;
+  --bg-elev: #15213a;
+  --card: #1b2947;
+  --text: #eef2f8;
+  --muted: #9fb0cc;
+  --accent: #4fd1a5;
+  --accent-dark: #2fae84;
+  --danger: #ff6b6b;
+  --radius: 14px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f7f9fc;
+    --bg-elev: #ffffff;
+    --card: #ffffff;
+    --text: #15213a;
+    --muted: #5c6b85;
+    --accent: #1c9c74;
+    --accent-dark: #157c5c;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header.site {
+  background: var(--bg-elev);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky; top: 0; z-index: 10;
+}
+header.site .bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; max-width: 1040px; margin: 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+.brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+nav.site-nav { display: flex; gap: 18px; align-items: center; font-size: 0.95rem; }
+.btn {
+  display: inline-block; border: none; border-radius: 10px; padding: 11px 18px;
+  font-size: 0.95rem; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.btn-primary { background: var(--accent); color: #05261c; }
+.btn-primary:hover { background: var(--accent-dark); text-decoration: none; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+.btn-danger { background: var(--danger); color: #2a0000; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.hero { padding: 64px 0 48px; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 14px; }
+.hero p.lead { color: var(--muted); font-size: 1.1rem; max-width: 620px; }
+.hero .cta-row { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+.section { padding: 36px 0; }
+.section h2 { font-size: 1.5rem; margin-bottom: 18px; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 20px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.course-card img { width: 100%; border-radius: 10px; margin-bottom: 12px; aspect-ratio: 16/9; object-fit: cover; background: #0b1424; }
+.course-card .price { font-weight: 700; color: var(--accent); font-size: 1.15rem; margin: 10px 0; }
+.badge {
+  display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 3px 9px;
+  border-radius: 999px; background: rgba(79,209,165,0.15); color: var(--accent);
+}
+form.stack { display: flex; flex-direction: column; gap: 14px; max-width: 420px; }
+label { font-size: 0.9rem; color: var(--muted); display: block; margin-bottom: 6px; }
+input, textarea, select {
+  width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
+  background: var(--bg-elev); color: var(--text); font-size: 1rem;
+}
+textarea { min-height: 90px; resize: vertical; }
+.alert { padding: 12px 14px; border-radius: 10px; font-size: 0.92rem; margin: 14px 0; }
+.alert-error { background: rgba(255,107,107,0.12); color: var(--danger); border: 1px solid rgba(255,107,107,0.3); }
+.alert-ok { background: rgba(79,209,165,0.12); color: var(--accent); border: 1px solid rgba(79,209,165,0.3); }
+.lesson-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; background: var(--card); border-radius: 10px; margin-bottom: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.lesson-row.locked { opacity: 0.6; }
+.lesson-type { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.lesson-content { background: var(--card); border-radius: var(--radius); padding: 24px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.06); }
+.lesson-content h3 { margin-top: 0; }
+.lesson-content h4 { color: var(--accent); margin-bottom: 6px; }
+.lesson-content table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; }
+.lesson-content table th, .lesson-content table td { border: 1px solid rgba(255,255,255,0.12); padding: 7px 10px; text-align: left; }
+.lesson-content .tip { background: rgba(255, 209, 102, 0.12); border: 1px solid rgba(255, 209, 102, 0.35); color: #e0b84a; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; margin: 10px 0; }
+.lesson-content .formula { font-family: "Courier New", monospace; background: rgba(255,255,255,0.06); padding: 10px 14px; border-radius: 8px; display: inline-block; margin: 6px 0; }
+.lesson-content ul, .lesson-content ol { padding-left: 20px; }
+.pdf-link { display: inline-block; margin-top: 10px; font-size: 0.9rem; }
+table.admin { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+table.admin th, table.admin td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+table.admin th { color: var(--muted); font-weight: 600; }
+footer.site { padding: 40px 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+.mt-0 { margin-top: 0; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <div class="brand" onclick="location.hash='#/'"><span class="dot"></span> A-Level Chemistry Mastery</div>
+    <nav class="site-nav" id="site-nav"></nav>
+  </div>
+</header>
+
+<div id="app"></div>
+
+<footer class="site container">
+  A-Level Chemistry Mastery. Payments processed securely via PayPal and Orange Money.
+</footer>
+
+<script>
+/* =======================================================================
+   Shared API helper (talks to the Express backend running this file)
+   ======================================================================= */
+const Api = {
+  token() { return localStorage.getItem('token'); },
+  user() {
+    try { return JSON.parse(localStorage.getItem('user') || 'null'); }
+    catch { return null; }
+  },
+  setSession(token, user) {
+    localStorage.setItem('token', token);
+    localStorage.setItem('user', JSON.stringify(user));
+  },
+  logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    navigate('home');
+  },
+  async call(path, options = {}) {
+    const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+    if (this.token()) headers.Authorization = `Bearer ${this.token()}`;
+    const res = await fetch(`/api${path}`, Object.assign({}, options, { headers }));
+    let data = {};
+    try { data = await res.json(); } catch { /* no body */ }
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    return data;
+  }
+};
+
+function renderNav() {
+  const nav = document.getElementById('site-nav');
+  const user = Api.user();
+  if (!user) {
+    nav.innerHTML = `
+      <a href="#/courses">Courses</a>
+      <a href="#/login">Log in</a>
+      <a class="btn btn-primary" href="#/register">Sign up</a>`;
+    return;
+  }
+  const dashboardLink = user.role === 'teacher'
+    ? '<a href="#/teacher">Teacher dashboard</a>'
+    : '<a href="#/dashboard">My lessons</a>';
+  nav.innerHTML = `
+    <a href="#/courses">Courses</a>
+    ${dashboardLink}
+    <span class="muted">${user.name}</span>
+    <a href="#" id="logout-link">Log out</a>`;
+  document.getElementById('logout-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    Api.logout();
+  });
+}
+
+/* =======================================================================
+   Router
+   A payment-provider redirect (PayPal/Orange) lands with real ?query
+   params (view=payment-complete&...), since PayPal appends its own
+   ?token=...&PayerID=... to whatever return_url we give it - mixing that
+   with a #hash would be unreliable. Everything else uses #/hash routing.
+   ======================================================================= */
+const app = document.getElementById('app');
+
+function navigate(page, param) {
+  window.location.hash = param ? `/${page}/${param}` : `/${page}`;
+}
+
+function currentRoute() {
+  const q = new URLSearchParams(window.location.search);
+  if (q.get('view')) return { page: q.get('view'), query: q };
+  const hash = window.location.hash.replace(/^#\/?/, '');
+  const [page, param] = hash.split('/');
+  return { page: page || 'home', param, query: q };
+}
+
+async function render() {
+  renderNav();
+  const { page, param, query } = currentRoute();
+  window.scrollTo(0, 0);
+  try {
+    switch (page) {
+      case 'courses': return await viewCourseList();
+      case 'course': return await viewCourseDetail(param);
+      case 'login': return viewLogin(query.get('next'));
+      case 'register': return viewRegister();
+      case 'dashboard': return await viewDashboard();
+      case 'teacher': return await viewTeacher();
+      case 'payment-complete': return await viewPaymentComplete(query);
+      case 'home':
+      default: return await viewHome();
+    }
+  } catch (e) {
+    app.innerHTML = `<section class="section container"><div class="alert alert-error">${e.message}</div></section>`;
+  }
+}
+window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', render);
+
+function courseCard(c) {
+  return `
+    <div class="card course-card">
+      <img src="${c.coverImage}" alt="">
+      <span class="badge">${c.level}</span>
+      <h3>${c.title}</h3>
+      <p class="muted">${c.description}</p>
+      <div class="price">${c.currency} ${c.price}</div>
+      <a class="btn btn-primary" href="#/course/${c.id}">View course</a>
+    </div>`;
+}
+
+/* =======================================================================
+   Home
+   ======================================================================= */
+async function viewHome() {
+  app.innerHTML = `
+    <section class="hero">
+      <div class="container">
+        <h1>Pass A-Level Chemistry with confidence</h1>
+        <p class="lead">Structured video lessons, weekly live Q&amp;A sessions, and exam-style practice built around the A-Level syllabus — taught by an experienced Chemistry teacher.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#/courses">Browse courses</a>
+          <a class="btn btn-ghost" href="#/register">Create a free account</a>
+        </div>
+      </div>
+    </section>
+    <section class="section container">
+      <h2>Featured courses</h2>
+      <div id="course-grid" class="grid"><p class="muted">Loading courses…</p></div>
+    </section>
+    <section class="section container">
+      <h2>How it works</h2>
+      <div class="grid">
+        <div class="card"><strong>1. Sign up</strong><p class="muted">Create a free account in under a minute.</p></div>
+        <div class="card"><strong>2. Enroll &amp; pay securely</strong><p class="muted">Pay with PayPal or Orange Money.</p></div>
+        <div class="card"><strong>3. Learn</strong><p class="muted">Watch lessons on demand and join weekly live sessions.</p></div>
+      </div>
+    </section>`;
+  try {
+    const { courses } = await Api.call('/courses');
+    const grid = document.getElementById('course-grid');
+    grid.innerHTML = courses.length
+      ? courses.slice(0, 3).map(courseCard).join('')
+      : '<p class="muted">No courses published yet.</p>';
+  } catch (e) {
+    document.getElementById('course-grid').innerHTML = `<p class="muted">Could not load courses (${e.message}).</p>`;
+  }
+}
+
+/* =======================================================================
+   Course list
+   ======================================================================= */
+async function viewCourseList() {
+  app.innerHTML = `
+    <section class="section container">
+      <h2 class="mt-0">All courses</h2>
+      <div id="course-grid" class="grid"><p class="muted">Loading courses…</p></div>
+    </section>`;
+  try {
+    const { courses } = await Api.call('/courses');
+    const grid = document.getElementById('course-grid');
+    grid.innerHTML = courses.length
+      ? courses.map(courseCard).join('')
+      : '<p class="muted">No courses published yet.</p>';
+  } catch (e) {
+    document.getElementById('course-grid').innerHTML = `<p class="muted">Could not load courses (${e.message}).</p>`;
+  }
+}
+
+/* =======================================================================
+   Course detail / checkout
+   ======================================================================= */
+async function viewCourseDetail(courseId) {
+  app.innerHTML = `<section class="section container" id="course-root"><p class="muted">Loading course…</p></section>
+                    <div id="alert-box" class="container"></div>`;
+  if (!courseId) { document.getElementById('course-root').innerHTML = '<p class="muted">No course specified.</p>'; return; }
+
+  function showAlert(msg, kind) {
+    document.getElementById('alert-box').innerHTML = `<div class="alert alert-${kind}">${msg}</div>`;
+  }
+
+  try {
+    const { course, lessonCount, freePreview } = await Api.call(`/courses/${courseId}`);
+    document.getElementById('course-root').innerHTML = `
+      <img src="${course.coverImage}" style="width:100%;max-width:520px;border-radius:14px;margin-bottom:20px" alt="">
+      <span class="badge">${course.level}</span>
+      <h1>${course.title}</h1>
+      <p class="muted">${course.description}</p>
+      <p class="muted">${lessonCount} lesson${lessonCount === 1 ? '' : 's'}${freePreview.length ? ` — ${freePreview.length} free preview` : ''}</p>
+      <div class="price" style="font-size:1.4rem">${course.currency} ${course.price}</div>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="paypal-btn">Pay with PayPal</button>
+        <button class="btn btn-primary" id="orange-btn">Pay with Orange Money</button>
+        <a class="btn btn-ghost" href="#/dashboard">Go to my lessons</a>
+      </div>`;
+
+    async function enroll(provider) {
+      if (!Api.token()) { navigate('login'); return; }
+      const btn = document.getElementById(`${provider}-btn`);
+      btn.disabled = true;
+      btn.textContent = 'Starting payment…';
+      try {
+        if (provider === 'paypal') {
+          const { approvalUrl } = await Api.call('/payments/paypal/initialize', {
+            method: 'POST', body: JSON.stringify({ courseId })
+          });
+          window.location.href = approvalUrl;
+        } else {
+          const { paymentUrl } = await Api.call('/payments/orange/initialize', {
+            method: 'POST', body: JSON.stringify({ courseId })
+          });
+          window.location.href = paymentUrl;
+        }
+      } catch (e) {
+        showAlert(e.message, 'error');
+        btn.disabled = false;
+        btn.textContent = provider === 'paypal' ? 'Pay with PayPal' : 'Pay with Orange Money';
+      }
+    }
+    document.getElementById('paypal-btn').addEventListener('click', () => enroll('paypal'));
+    document.getElementById('orange-btn').addEventListener('click', () => enroll('orange'));
+  } catch (e) {
+    document.getElementById('course-root').innerHTML = `<p class="muted">Could not load this course (${e.message}).</p>`;
+  }
+}
+
+/* =======================================================================
+   Login / Register
+   ======================================================================= */
+function viewLogin(next) {
+  app.innerHTML = `
+    <section class="section container">
+      <h2 class="mt-0">Log in</h2>
+      <div id="alert-box"></div>
+      <form class="stack" id="login-form">
+        <div><label>Email</label><input type="email" id="email" required></div>
+        <div><label>Password</label><input type="password" id="password" required></div>
+        <button class="btn btn-primary" type="submit">Log in</button>
+      </form>
+      <p class="muted" style="margin-top:16px">No account yet? <a href="#/register">Sign up</a></p>
+    </section>`;
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    try {
+      const { token, user } = await Api.call('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+      Api.setSession(token, user);
+      navigate(next || (user.role === 'teacher' ? 'teacher' : 'dashboard'));
+    } catch (err) {
+      document.getElementById('alert-box').innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+    }
+  });
+}
+
+function viewRegister() {
+  app.innerHTML = `
+    <section class="section container">
+      <h2 class="mt-0">Create your account</h2>
+      <div id="alert-box"></div>
+      <form class="stack" id="register-form">
+        <div><label>Full name</label><input type="text" id="name" required></div>
+        <div><label>Email</label><input type="email" id="email" required></div>
+        <div><label>Password (min 8 characters)</label><input type="password" id="password" minlength="8" required></div>
+        <button class="btn btn-primary" type="submit">Sign up</button>
+      </form>
+      <p class="muted" style="margin-top:16px">Already have an account? <a href="#/login">Log in</a></p>
+    </section>`;
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    try {
+      const { token, user } = await Api.call('/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) });
+      Api.setSession(token, user);
+      navigate('courses');
+    } catch (err) {
+      document.getElementById('alert-box').innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+    }
+  });
+}
+
+/* =======================================================================
+   Student dashboard
+   ======================================================================= */
+async function viewDashboard() {
+  if (!Api.token()) { navigate('login', 'dashboard'); return; }
+  app.innerHTML = `
+    <section class="section container">
+      <h2 class="mt-0">My enrollments</h2>
+      <div id="enrollments"><p class="muted">Loading…</p></div>
+    </section>
+    <section class="section container">
+      <h2>Lessons</h2>
+      <p class="muted">Pick a course above to see its lessons here.</p>
+      <div id="lessons"></div>
+    </section>`;
+
+  async function loadEnrollments() {
+    const { enrollments } = await Api.call('/payments/my-enrollments');
+    const box = document.getElementById('enrollments');
+    if (!enrollments.length) {
+      box.innerHTML = '<p class="muted">You have not enrolled in any courses yet. <a href="#/courses">Browse courses</a>.</p>';
+      return;
+    }
+    box.innerHTML = enrollments.map(e => `
+      <div class="card flex-between" style="margin-bottom:10px">
+        <div>
+          <strong>${e.course?.title || 'Course'}</strong><br>
+          <span class="muted">Status: ${e.status === 'paid' ? '✅ Paid' : '⏳ Pending payment'}</span>
+        </div>
+        ${e.status === 'paid'
+          ? `<button class="btn btn-ghost view-lessons" data-course="${e.courseId}">View lessons</button>`
+          : `<a class="btn btn-primary" href="#/course/${e.courseId}">Complete payment</a>`}
+      </div>
+    `).join('');
+    box.querySelectorAll('.view-lessons').forEach(btn => {
+      btn.addEventListener('click', () => loadLessons(btn.dataset.course));
+    });
+  }
+
+  async function loadLessons(courseId) {
+    const { lessons, hasAccess } = await Api.call(`/lessons/course/${courseId}`);
+    const box = document.getElementById('lessons');
+    box.innerHTML = lessons.map(l => {
+      if (l.locked) {
+        return `<div class="lesson-row locked"><div><span class="lesson-type">${l.type}</span><br>${l.title}</div><span class="muted">Locked</span></div>`;
+      }
+      if (l.type === 'document') {
+        return `
+          <div class="lesson-content">
+            <span class="lesson-type">Lesson</span>
+            <h3>${l.title}</h3>
+            ${l.content || ''}
+            ${l.pdfUrl ? `<a class="pdf-link" href="${l.pdfUrl}" target="_blank" rel="noopener">📄 Download the original worksheet (PDF)</a>` : ''}
+          </div>`;
+      }
+      const action = l.type === 'live'
+        ? `<a class="btn btn-primary" href="${l.liveLink}" target="_blank" rel="noopener">Join live (${l.liveTime || 'see schedule'})</a>`
+        : `<a class="btn btn-ghost" href="${l.videoUrl}" target="_blank" rel="noopener">Watch</a>`;
+      return `<div class="lesson-row"><div><span class="lesson-type">${l.type}</span><br>${l.title}</div>${action}</div>`;
+    }).join('') || '<p class="muted">No lessons published yet.</p>';
+    if (!hasAccess) {
+      box.innerHTML += '<p class="muted">Free preview lessons only — complete payment to unlock the rest.</p>';
+    }
+  }
+
+  await loadEnrollments();
+}
+
+/* =======================================================================
+   Teacher dashboard
+   ======================================================================= */
+async function viewTeacher() {
+  const user = Api.user();
+  if (!Api.token()) { navigate('login', 'teacher'); return; }
+  if (user.role !== 'teacher') { navigate('dashboard'); return; }
+
+  app.innerHTML = `
+    <section class="section container">
+      <h2 class="mt-0">Overview</h2>
+      <div id="overview" class="grid"><p class="muted">Loading…</p></div>
+    </section>
+    <section class="section container">
+      <div class="flex-between">
+        <h2 class="mt-0">Courses</h2>
+        <button class="btn btn-primary" id="new-course-btn">+ New course</button>
+      </div>
+      <div id="course-form-box"></div>
+      <div id="courses"><p class="muted">Loading…</p></div>
+    </section>
+    <section class="section container">
+      <h2>Registrations &amp; payments</h2>
+      <div id="registrations"><p class="muted">Loading…</p></div>
+    </section>`;
+
+  async function loadOverview() {
+    const data = await Api.call('/payments/admin/overview');
+    const revenue = Object.entries(data.revenueByCurrency).map(([cur, amt]) => `${cur} ${amt}`).join(', ') || 'none yet';
+    document.getElementById('overview').innerHTML = `
+      <div class="card"><div class="muted">Students</div><h3>${data.totalStudents}</h3></div>
+      <div class="card"><div class="muted">Paid enrollments</div><h3>${data.totalPaidEnrollments}</h3></div>
+      <div class="card"><div class="muted">Revenue</div><h3>${revenue}</h3></div>`;
+    renderRegistrations(data.enrollments);
+  }
+
+  function renderRegistrations(rows) {
+    const box = document.getElementById('registrations');
+    if (!rows.length) { box.innerHTML = '<p class="muted">No registrations yet.</p>'; return; }
+    box.innerHTML = `
+      <table class="admin">
+        <thead><tr><th>Student</th><th>Email</th><th>Course</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td>${r.studentName || '—'}</td>
+              <td>${r.studentEmail || '—'}</td>
+              <td>${r.courseTitle || '—'}</td>
+              <td>${r.status === 'paid' ? '✅ Paid' : '⏳ Pending'}</td>
+              <td>${new Date(r.createdAt).toLocaleDateString()}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+  }
+
+  async function loadCourses() {
+    const { courses } = await Api.call('/courses');
+    const box = document.getElementById('courses');
+    if (!courses.length) { box.innerHTML = '<p class="muted">No courses yet — create one above.</p>'; return; }
+    box.innerHTML = courses.map(c => `
+      <div class="card" style="margin-bottom:14px">
+        <div class="flex-between">
+          <div>
+            <span class="badge">${c.level}</span>
+            <h3 style="margin:6px 0">${c.title}</h3>
+            <div class="price">${c.currency} ${c.price}</div>
+          </div>
+          <div class="cta-row">
+            <button class="btn btn-ghost add-lesson" data-id="${c.id}">+ Lesson</button>
+            <button class="btn btn-danger delete-course" data-id="${c.id}">Delete</button>
+          </div>
+        </div>
+        <div id="lessons-${c.id}"></div>
+        <div id="lesson-form-${c.id}"></div>
+      </div>`).join('');
+
+    for (const c of courses) await loadLessonsForCourse(c.id);
+
+    box.querySelectorAll('.delete-course').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Delete this course and all its lessons?')) return;
+        await Api.call(`/courses/${btn.dataset.id}`, { method: 'DELETE' });
+        loadCourses();
+      });
+    });
+    box.querySelectorAll('.add-lesson').forEach(btn => {
+      btn.addEventListener('click', () => showLessonForm(btn.dataset.id));
+    });
+  }
+
+  async function loadLessonsForCourse(courseId) {
+    const { lessons } = await Api.call(`/lessons/course/${courseId}`);
+    const box = document.getElementById(`lessons-${courseId}`);
+    if (!box) return;
+    box.innerHTML = lessons.map(l => `
+      <div class="lesson-row">
+        <div><span class="lesson-type">${l.type}</span><br>${l.title}</div>
+        <button class="btn btn-danger delete-lesson" data-id="${l.id}">Delete</button>
+      </div>`).join('') || '<p class="muted">No lessons yet.</p>';
+    box.querySelectorAll('.delete-lesson').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await Api.call(`/courses/lessons/${btn.dataset.id}`, { method: 'DELETE' });
+        loadLessonsForCourse(courseId);
+      });
+    });
+  }
+
+  function showLessonForm(courseId) {
+    const box = document.getElementById(`lesson-form-${courseId}`);
+    box.innerHTML = `
+      <form class="stack lesson-form" style="margin-top:12px">
+        <div><label>Lesson title</label><input name="title" required></div>
+        <div>
+          <label>Type</label>
+          <select name="type">
+            <option value="video">Pre-recorded video</option>
+            <option value="live">Live session</option>
+            <option value="document">Written lesson / worksheet</option>
+          </select>
+        </div>
+        <div class="video-field"><label>Video embed URL</label><input name="videoUrl" placeholder="https://www.youtube.com/embed/..."></div>
+        <div class="live-field hidden"><label>Live session link</label><input name="liveLink" placeholder="https://meet.google.com/..."></div>
+        <div class="live-field hidden"><label>Live schedule (text)</label><input name="liveTime" placeholder="Every Thursday, 17:30 CAT"></div>
+        <div class="document-field hidden"><label>Lesson content (HTML allowed)</label><textarea name="content" style="min-height:160px" placeholder="<h3>Heading</h3><p>Lesson text...</p>"></textarea></div>
+        <div class="document-field hidden"><label>Linked PDF URL (optional)</label><input name="pdfUrl" placeholder="/materials/your-file.pdf"></div>
+        <div><label><input type="checkbox" name="freePreview" style="width:auto"> Free preview (visible before payment)</label></div>
+        <button class="btn btn-primary" type="submit">Add lesson</button>
+      </form>`;
+    const form = box.querySelector('.lesson-form');
+    function syncFields(type) {
+      form.querySelectorAll('.live-field').forEach(el => el.classList.toggle('hidden', type !== 'live'));
+      form.querySelector('.video-field').classList.toggle('hidden', type !== 'video');
+      form.querySelectorAll('.document-field').forEach(el => el.classList.toggle('hidden', type !== 'document'));
+    }
+    form.querySelector('[name=type]').addEventListener('change', (e) => syncFields(e.target.value));
+    syncFields('video');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      await Api.call(`/courses/${courseId}/lessons`, {
+        method: 'POST',
+        body: JSON.stringify({
+          title: fd.get('title'), type: fd.get('type'),
+          videoUrl: fd.get('videoUrl'), liveLink: fd.get('liveLink'), liveTime: fd.get('liveTime'),
+          content: fd.get('content'), pdfUrl: fd.get('pdfUrl'),
+          freePreview: fd.get('freePreview') === 'on'
+        })
+      });
+      box.innerHTML = '';
+      loadLessonsForCourse(courseId);
+    });
+  }
+
+  document.getElementById('new-course-btn').addEventListener('click', () => {
+    const box = document.getElementById('course-form-box');
+    box.innerHTML = `
+      <form class="stack" id="new-course-form" style="margin-bottom:20px">
+        <div><label>Title</label><input name="title" required></div>
+        <div><label>Description</label><textarea name="description"></textarea></div>
+        <div><label>Price</label><input name="price" type="number" min="0" step="1" required></div>
+        <div><label>Currency</label><input name="currency" value="USD"></div>
+        <div><label>Level</label><input name="level" value="A-Level"></div>
+        <button class="btn btn-primary" type="submit">Create course</button>
+      </form>`;
+    document.getElementById('new-course-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      await Api.call('/courses', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: fd.get('title'), description: fd.get('description'),
+          price: fd.get('price'), currency: fd.get('currency'), level: fd.get('level')
+        })
+      });
+      box.innerHTML = '';
+      loadCourses();
+    });
+  });
+
+  await loadOverview();
+  await loadCourses();
+}
+
+/* =======================================================================
+   Payment complete (landed here from PayPal or Orange Money)
+   ======================================================================= */
+async function viewPaymentComplete(query) {
+  const provider = query.get('provider');
+  app.innerHTML = `
+    <section class="section container">
+      <h2 class="mt-0">Confirming your payment…</h2>
+      <div id="status" class="muted">Please wait a moment.</div>
+    </section>`;
+  const statusEl = document.getElementById('status');
+
+  if (!Api.token()) { statusEl.innerHTML = 'Please <a href="#/login">log in</a> to see your enrollment.'; return; }
+
+  function renderResult(status, reference) {
+    if (status === 'success') {
+      statusEl.innerHTML = 'Payment confirmed! <a href="#/dashboard">Go to your lessons →</a>';
+    } else {
+      statusEl.innerHTML = `Payment status: ${status}.${reference ? ` If you completed payment and this looks wrong, contact the teacher with reference <code>${reference}</code>.` : ''}`;
+    }
+  }
+
+  try {
+    if (provider === 'paypal') {
+      // PayPal appends its own ?token=ORDER_ID (and PayerID) to our return_url.
+      const orderId = query.get('token');
+      if (!orderId) { statusEl.textContent = 'No PayPal order found — if you cancelled, no payment was made.'; return; }
+      const { status } = await Api.call('/payments/paypal/capture', {
+        method: 'POST', body: JSON.stringify({ orderId })
+      });
+      renderResult(status);
+    } else if (provider === 'orange') {
+      const reference = query.get('reference');
+      if (!reference) { statusEl.textContent = 'No Orange Money reference found.'; return; }
+      const { status } = await Api.call(`/payments/orange/verify/${encodeURIComponent(reference)}`);
+      renderResult(status, reference);
+    } else {
+      statusEl.textContent = 'No payment provider specified.';
+    }
+  } catch (e) {
+    statusEl.textContent = `Could not confirm payment: ${e.message}`;
+  }
+}
+</script>
+</body>
+</html>
